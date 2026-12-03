@@ -2,3 +2,5 @@ data/
 cleaned_data/
 .Rhistory
 .RData
+samples/*.cha
+samples/*.txt
