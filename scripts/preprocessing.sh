@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 # Create results directory
@@ -6,61 +7,61 @@ mkdir -p results
 # Create CSV header
 echo "Language,Transcript,Child,Age,Utterances,Words,MLUw" > results/mlu.csv
 
-# Process all cleaned transcripts
+# Process cleaned transcripts
 for file in cleaned_data/*.txt
 do
     filename=$(basename "$file" .txt)
-    lang=${filename%%_*}
+    lang=$(echo "$filename" | cut -d_ -f1)
 
-    # Process each child separately
     for child in CHI CHI2
     do
-        awk -v lang="$lang" -v child="$child" -v filename="$filename" '
+        # Extract age
+        age=$(grep '^@ID:' "$file" |
+        grep -F "|$child|" |
+        cut -d'|' -f4)
 
-        # Extract age from metadata
-        /^@ID:/ {
-            split($0, info, "|")
-            if (info[3] == child)
-                age = info[4]
-        }
-
-        # Identify the selected child
+        # Select valid morphological annotations
+        awk -v child="$child" '
         /^\*/ {
-            selected = ($0 ~ ("^\\*" child ":"))
-            valid = selected
+            valid = ($0 ~ ("^\\*" child ":"))
             if ($0 ~ /(^|[^[:alnum:]])(xxx|yyy|www)([^[:alnum:]]|$)/)
-                valid = 0
+                valid=0
         }
-
-        # Count annotated lexical units
         /^%mor:/ && valid {
-            count = 0
+            print
+            valid=0
+        }
+        ' "$file" > results/mor_temp.txt
 
-            for (i = 2; i <= NF; i++) {
+        # Count words per utterance
+        awk '{
+            count=0
+            for (i=2; i<=NF; i++)
                 if ($i ~ /[|]/ && $i !~ /^cm[|]/)
                     count++
-            }
+            if (count>0)
+                print count
+        }' results/mor_temp.txt > results/counts_temp.txt
 
-            if (count > 0) {
-                utterances++
-                words += count
-            }
+        # Count utterances
+        utterances=$(wc -l < results/counts_temp.txt)
 
-            valid = 0
-        }
+        # Count words
+        words=$(awk '{sum+=$1} END {print sum+0}' results/counts_temp.txt)
 
-        # Calculate preliminary MLUw
-        END {
-            if (utterances > 0)
-                printf "%s,%s,%s,%s,%d,%d,%.4f\n",
-                lang, filename, child, age,
-                utterances, words, words/utterances
-        }
+        # Calculate MLUw
+        if [ "$utterances" -gt 0 ]
+        then
+            mlu=$(echo "$words $utterances" |
+            awk '{printf "%.4f", $1/$2}')
 
-        ' "$file" >> results/mlu.csv
+            echo "$lang,$filename,$child,$age,$utterances,$words,$mlu" >> results/mlu.csv
+        fi
 
     done
 done
 
-echo "Data preprocessing completed."
+# Remove temporary files
+rm results/mor_temp.txt results/counts_temp.txt
 
+echo "Data preprocessing completed."

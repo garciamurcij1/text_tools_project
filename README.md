@@ -3,7 +3,7 @@
 ## Topic
 **Cross-linguistic Development of MLU in English and Spanish Bilingual Children**
 
-This project will examine how mean length of utterance (MLU) changes with age in English and Spanish
+This project will examine how mean length of utterance (MLU) changes with age in English and Spanish. It also explores the frequency of selected morphological features in both languages.
 
 **Research Question**
 
@@ -33,7 +33,7 @@ The cleaning script:
 
 2. Joins continuation lines.
 
-3. Retains children's utterances, morphological annotations (%mor), and participant metadata.
+3. Retains children's utterances, morphological annotations (%mor).
 
 4. Removes timestamps and selected transcription markers.
 
@@ -64,7 +64,6 @@ Three additional morphological features are examined using the %mor annotations:
 
 3. Gerunds and present participles
 
-Frequencies are normalized per 1,000 words to account for differences in sample size
 
 
 **Data Visualization**
