@@ -3,7 +3,7 @@
 ## Topic
 **Cross-linguistic Development of MLU in English and Spanish Bilingual Children**
 
-This project will examine how mean length of utterance (MLU) changes with age in English and Spanish. It also explores the frequency of selected morphological features in both languages.
+This project will examine how mean length of utterance (MLU) changes with age in English and Spanish to better understand how their two languages develop over time..
 
 **Research Question**
 
@@ -54,21 +54,10 @@ The preprocessing script:
 
 The analysis script calculates MLUw by language, age, and individual child. It also examines the distribution of transcripts across ages and languages.
 
-**Morphological Analysis**
-
-Three additional morphological features are examined using the %mor annotations:
-
-1. Plural nouns
-
-2. Finite past-tense verbs and auxiliaries
-
-3. Gerunds and present participles
-
-
 
 **Data Visualization**
 
-R and ggplot2 are used to visualize MLUw development, data distribution, and morphological feature frequencies
+R and ggplot2 are used to visualize MLUw development and data distribution
 
 **Preliminary Results**
 
@@ -78,6 +67,6 @@ Preliminary results show an overall increase in MLUw between ages 3 and 6 in bot
 
 The number of transcripts and utterances varies across languages and ages. Some transcripts also contain instances of code-switching.
 
-This project calculates MLU in words rather than morphemes. The morphological analysis examines selected grammatical features rather than the total number of morphemes.
+This project calculates MLU in words rather than morphemes. 
 The findings are descriptive and cannot be generalized to all bilingual children.
 
